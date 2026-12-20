@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027年什么运在悄悄偏爱你</title>
+<style>
+  :root{
+    --bg:#0f0e0c;
+    --bg-soft:#171512;
+    --card:#1d1a15;
+    --card-border:#2e2920;
+    --gold:#c9a86a;
+    --gold-bright:#e8cd93;
+    --text:#ece5d8;
+    --text-dim:#a99f8d;
+    --line:#3a3327;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #241f16 0%, var(--bg) 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .wrap{
+    width:100%;
+    max-width:480px;
+    padding:28px 22px 60px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* 顶部 */
+  .top{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:26px;
+  }
+  .top .eyebrow{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .top h1{
+    font-size:22px;
+    font-weight:600;
+    line-height:1.4;
+    color:var(--text);
+  }
+  .progress-row{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .progress-text{
+    font-size:13px;
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .progress-bar{
+    flex:1;
+    height:3px;
+    background:var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .progress-bar i{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+    border-radius:3px;
+    transition:width .45s ease;
+  }
+
+  /* 视图切换 */
+  .view{display:none;animation:fade .35s ease;}
+  .view.active{display:block;}
+  @keyframes fade{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* 首页 */
+  .intro{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:20px;
+    text-align:center;
+    padding-top:20px;
+  }
+  .intro .mark{
+    font-size:40px;
+    color:var(--gold);
+    letter-spacing:8px;
+  }
+  .intro h2{
+    font-size:26px;
+    font-weight:600;
+    line-height:1.5;
+  }
+  .intro p{
+    font-size:14px;
+    color:var(--text-dim);
+    line-height:1.8;
+  }
+
+  /* 选项 */
+  .question{
+    font-size:19px;
+    line-height:1.7;
+    margin-bottom:28px;
+    font-weight:500;
+  }
+  .options{display:flex;flex-direction:column;gap:14px;}
+  .option{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:18px 18px;
+    font-size:15.5px;
+    line-height:1.7;
+    color:var(--text);
+    text-align:left;
+    cursor:pointer;
+    transition:background .25s ease,border-color .25s ease,transform .15s ease;
+    width:100%;
+  }
+  .option:hover{background:#232019;}
+  .option:active{transform:scale(.98);}
+  .option.selected{
+    border-color:var(--gold);
+    background:#282215;
+  }
+
+  /* 加载动画 */
+  .loading{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:26px;
+    padding-top:20px;
+  }
+  .loader-ring{
+    position:relative;
+    width:72px;
+    height:72px;
+  }
+  .loader-ring::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid var(--line);
+    border-top-color:var(--gold);
+    border-right-color:var(--gold-bright);
+    animation:spin 1.1s linear infinite;
+  }
+  .loader-ring::after{
+    content:"";
+    position:absolute;
+    inset:26px;
+    border-radius:50%;
+    background:var(--gold);
+    animation:breathe 1.4s ease-in-out infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes breathe{
+    0%,100%{transform:scale(.7);opacity:.5;}
+    50%{transform:scale(1);opacity:1;}
+  }
+  .loading-text{
+    font-size:14px;
+    color:var(--text-dim);
+    letter-spacing:1px;
+    min-height:22px;
+    animation:fadeText 1s ease;
+  }
+  @keyframes fadeText{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+
+  /* 结果 */
+  .result-head{
+    text-align:center;
+    margin:10px 0 24px;
+  }
+  .result-head .label{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--gold);
+    margin-bottom:12px;
+  }
+  .result-head h2{
+    font-size:24px;
+    font-weight:600;
+    color:var(--gold-bright);
+    line-height:1.5;
+  }
+  .result-body{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .result-body p{
+    font-size:15px;
+    line-height:1.9;
+    color:var(--text);
+  }
+  .result-body .one-liner{
+    margin-top:8px;
+    padding:16px 18px;
+    background:var(--card);
+    border-left:2px solid var(--gold);
+    border-radius:12px;
+    color:var(--gold-bright);
+    font-size:15px;
+    line-height:1.8;
+  }
+
+  /* 按钮 */
+  .btn{
+    margin-top:34px;
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+    color:#1a1509;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity .2s ease,transform .15s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    font-weight:400;
+    margin-top:16px;
+  }
+
+  /* 底部声明 */
+  .footer{
+    margin-top:40px;
+    text-align:center;
+    font-size:11px;
+    color:#6f6656;
+    line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 顶部 -->
+  <div class="top">
+    <div class="eyebrow">直觉测试</div>
+    <h1>2027年什么运在悄悄偏爱你</h1>
+    <div class="progress-row" id="progressRow" style="display:none;">
+      <span class="progress-text" id="progressText">第 1/15 题</span>
+      <div class="progress-bar"><i id="progressBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 首页 -->
+  <section class="view active" id="view-intro">
+    <div class="intro">
+      <div class="mark">· · ·</div>
+      <h2>凭你的第一直觉，<br>选出最贴近的那个答案</h2>
+      <p>共 15 道题，不需要多想。<br>跟着心里第一个冒出来的感觉走就好。</p>
+      <button class="btn" id="startBtn">开始测试</button>
+    </div>
+  </section>
+
+  <!-- 答题页 -->
+  <section class="view" id="view-question">
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+  </section>
+
+  <!-- 加载页 -->
+  <section class="view" id="view-loading">
+    <div class="loading">
+      <div class="loader-ring"></div>
+      <div class="loading-text" id="loadingText">正在读取你的直觉……</div>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section class="view" id="view-result">
+    <div class="result-head">
+      <div class="label">你的结果</div>
+      <h2 id="resultTitle"></h2>
+    </div>
+    <div class="result-body" id="resultBody"></div>
+    <button class="btn ghost" id="restartBtn">重新测一次</button>
+  </section>
+
+  <div class="footer">本测试仅供娱乐，不构成任何心理评估或诊断。</div>
+</div>
+
+<script>
+  // 题目：每个选项按顺序对应 A / B / C / D，界面不显示任何字母
+  var questions = [
+    {
+      q: "周末一觉睡到自然醒，醒来最想先做的事是？",
+      options: [
+        "把最近的开销和存的钱重新理一遍，心里有个数",
+        "给最惦记的那个人发个消息，或者就待在熟悉的人身边",
+        "翻出一直想学却没动手的东西，趁这会儿琢磨一下",
+        "先把自己从一堆烦心事里抽出来，什么都不想"
+      ]
+    },
+    {
+      q: "刷到一条很长的人生规划建议，你通常会？",
+      options: [
+        "默默对照自己现在的收入和出路，看哪里能再挤一点空间",
+        "先看里面提到的关系和生活状态，符不符合自己想要的感觉",
+        "收藏起来，想着以后某个机会也许用得上",
+        "关掉，觉得被安排得明明白白反而有点喘不过气"
+      ]
+    },
+    {
+      q: "如果有人突然夸你，你心里第一反应更接近？",
+      options: [
+        "那我是不是还能在这件事上再往前迈一步",
+        "有点不好意思，但会记得这个人是怎么对自己的",
+        "嘴上说没有，心里其实在等一个更被认可的时刻",
+        "先怀疑是不是客套，不太敢直接收下"
+      ]
+    },
+    {
+      q: "一段长假放在你面前，你更想怎么过？",
+      options: [
+        "找件能带来额外收入的事悄悄做着",
+        "和让人放松的人一起，慢慢待着就很舒服",
+        "去试一个一直好奇、却从没接触过的领域",
+        "彻底放空，把攒了很久的疲惫先卸掉"
+      ]
+    },
+    {
+      q: "你最近心里反复在算的一笔账，最可能是？",
+      options: [
+        "钱够不够、怎么再多一点、哪里还能省下来",
+        "谁对自己好、自己又把多少心思放在了谁身上",
+        "投入的时间到底什么时候能看到回报",
+        "为什么总是自己在迁就别人"
+      ]
+    },
+    {
+      q: "面对一个看起来不错的机会，你第一念是？",
+      options: [
+        "先算它能不能带来实际的好处和回报",
+        "先想自己待在那样的环境里舒不舒服",
+        "有点心动，想看看自己能不能接住它",
+        "嘴上说可以，心里其实先往后缩了一下"
+      ]
+    },
+    {
+      q: "深夜睡不着的时候，你脑子里转得最多的是？",
+      options: [
+        "以后的日子怎么才能更踏实、更有余地",
+        "那个让自己放不下的人，还有那段关系",
+        "自己到底擅长什么，又什么时候能被看见",
+        "最近又在为别人考虑，忽略了自己"
+      ]
+    },
+    {
+      q: "朋友约你去一个陌生的场合，你更倾向？",
+      options: [
+        "去看看有没有值得认识的人或事",
+        "只有在意的人在，自己才愿意去",
+        "有点紧张，但又想趁机看看新的可能",
+        "能推就推，先保住自己舒服的节奏"
+      ]
+    },
+    {
+      q: "你觉得自己目前最缺的一样东西是？",
+      options: [
+        "更多的选择余地和底气",
+        "一段让人安心、不用伪装的关系",
+        "一个能把藏着的本事亮出来的契机",
+        "对自己松绑、不再那么懂事的勇气"
+      ]
+    },
+    {
+      q: "看到别人过得很好，你心里更接近哪种感觉？",
+      options: [
+        "他是怎么做到的，我能不能也找到自己的路子",
+        "希望自己身边也有那样一份被人好好对待的感觉",
+        "有点羡慕，但相信自己只是还没轮到",
+        "表面祝福，心里压着一股不服气"
+      ]
+    },
+    {
+      q: "做决定时，你更依赖什么？",
+      options: [
+        "现实里的利弊和算得过来的账",
+        "自己心里那份说不出来的感觉",
+        "对这件事长久的兴趣和积累",
+        "尽量先不冲突、先维持现状"
+      ]
+    },
+    {
+      q: "如果一年后有件事突然变好，你最盼的是？",
+      options: [
+        "存款和收入结构让人安心下来",
+        "遇到一个相处起来很轻松的人",
+        "自己被看见，并且被认可",
+        "终于不用再勉强自己去配合谁"
+      ]
+    },
+    {
+      q: "整理手机时，你最舍不得删的是？",
+      options: [
+        "记录着收入和开销的那些备忘",
+        "和在意的人有关的聊天与照片",
+        "收藏了很久、想学的东西和素材",
+        "那些自己默默扛过来的痕迹"
+      ]
+    },
+    {
+      q: "别人形容你，最可能用到下面哪个词？",
+      options: [
+        "看着佛系，其实心里很有数",
+        "慢热，不容易对谁动心",
+        "藏得深，潜力还没完全放出来",
+        "太懂事，总把自己往后放"
+      ]
+    },
+    {
+      q: "对于接下来的一年，你最偷偷期待的是？",
+      options: [
+        "悄无声息地把生活过得宽裕起来",
+        "有人能用自己舒服的方式接住自己",
+        "等待一个属于自己的、终于发光的瞬间",
+        "卸下负担，开始真正为自己活"
+      ]
+    }
+  ];
+
+  var results = {
+    A: {
+      title: "暗流型搞钱体质",
+      paragraphs: [
+        "经过分析，我发现你身上藏着一种很少被说出口的特质——「暗流型搞钱体质」。",
+        "你以为嘴上说着“躺平”心里就真的躺了。但你最近是不是总在算——房租、水电、外卖、那个一直想买没买的东西？你不是真的不在乎钱，你是觉得“在乎钱这件事说出来好像有点俗”。",
+        "2027年你的关键词是：悄悄变富。不是戏剧性的暴富，而是某天打开银行APP突然发现“咦怎么多了这么多”的那种踏实感。你的直觉一直在帮你筛选机会，只是你自己还没意识到——今年会有某个你没想到的人或事，把你的收入结构悄悄改掉。"
+      ],
+      oneLiner: "一句话：你不是没野心，你只是还没给自己许可。"
+    },
+    B: {
+      title: "慢热型心动体质",
+      paragraphs: [
+        "做完这组题，我有一种很强烈的感觉——你对感情的标准，比你自己以为的还要高。",
+        "你看着好像什么都不在意，其实你不是不想谈恋爱，你是太清楚自己想要什么感觉了——不用刻意、不用伪装、待在一起自动安静下来的那种。这种直觉很多人一辈子都理不清，但你能感觉到。",
+        "2027年你的关键词是：被接住。不是轰轰烈烈的追求，而是某天发现“原来有人一直在用我的方式对我好”。大概率不是你追的人，是你还没反应过来的那个人。而且今年你可能会遇到一个让你第一次觉得“原来喜欢一个人可以这么轻松”的存在。"
+      ],
+      oneLiner: "一句话：你不是没人要，是你值得更好的，而更好的正在路上。"
+    },
+    C: {
+      title: "深井型潜力体质",
+      paragraphs: [
+        "你选的答案里有一个很明显的信号——你在等一件事发生，但你自己也不知道那是什么。",
+        "你可能觉得过去一年挺迷茫的，好像什么都没做成。但你那些“好像没什么用”的经历和兴趣，正在某个你看不见的地方暗暗积累。你不是没有天赋，只是还没遇到那个让你觉得“就是这件事了”的瞬间。",
+        "2027年你的关键词是：被看见。会有一个人、一件事或者一个契机，突然把你藏了很久的那面亮出来。不一定是工作上的认可，可能是某件小事让你突然发现自己“原来可以做到这个程度”。你会经历一次从“我不行吧”到“哦原来我可以”的转变。"
+      ],
+      oneLiner: "一句话：2027年最大的收获不是得到什么，是终于承认自己本来就有。"
+    },
+    D: {
+      title: "隐忍型绽放体质",
+      paragraphs: [
+        "从你的选择里，我看到一个不太容易被发现的状态——你在忍着什么，连自己可能都还没完全意识到。",
+        "过去一年你是不是经常在想“算了就这样吧”？但其实你心里一直有个小小的不服气——不是对别人的，是对自己的。你知道自己能活得更好，只是还没找到出口。",
+        "2027年你的关键词是：松绑。不需要做什么惊天动地的改变，只需要终于允许自己不那么懂事。当你开始真的只在乎自己在乎的事，你会发现周围的世界反而变得更顺了。今年最值得期待的不是外部变化，是你终于不再替所有人着想之后，属于自己的东西会主动找上来。"
+      ],
+      oneLiner: "一句话：2027年最好的礼物，是你终于不再为难自己。"
+    }
+  };
+
+  var letters = ["A", "B", "C", "D"];
+  var current = 0;
+  var counts = { A:0, B:0, C:0, D:0 };
+
+  var $intro = document.getElementById("view-intro");
+  var $question = document.getElementById("view-question");
+  var $loading = document.getElementById("view-loading");
+  var $result = document.getElementById("view-result");
+  var $qText = document.getElementById("questionText");
+  var $options = document.getElementById("optionsBox");
+  var $progressRow = document.getElementById("progressRow");
+  var $progressText = document.getElementById("progressText");
+  var $progressBar = document.getElementById("progressBar");
+  var $loadingText = document.getElementById("loadingText");
+
+  var loadingLines = ["正在读取你的直觉……", "比对你心里的选择……", "即将揭晓 2027 的偏爱……"];
+  var loadingTimer = null;
+  var resultTimer = null;
+
+  function show(view){
+    [$intro, $question, $loading, $result].forEach(function(v){ v.classList.remove("active"); });
+    view.classList.add("active");
+  }
+
+  function updateProgress(){
+    $progressText.textContent = "第 " + (current + 1) + "/" + questions.length + " 题";
+    $progressBar.style.width = ((current) / questions.length * 100) + "%";
+  }
+
+  function renderQuestion(){
+    var item = questions[current];
+    $qText.textContent = item.q;
+    $options.innerHTML = "";
+    item.options.forEach(function(text, i){
+      var btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = text;
+      btn.addEventListener("click", function(){ choose(letters[i], btn); });
+      $options.appendChild(btn);
+    });
+    updateProgress();
+  }
+
+  function choose(letter, btn){
+    counts[letter]++;
+    btn.classList.add("selected");
+    setTimeout(function(){
+      current++;
+      if(current < questions.length){
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, 260);
+  }
+
+  function finish(){
+    // 先进入加载动画，停留 3 秒后再出结果
+    $progressRow.style.display = "none";
+    show($loading);
+
+    var lineIndex = 0;
+    $loadingText.textContent = loadingLines[0];
+    loadingTimer = setInterval(function(){
+      lineIndex++;
+      if(lineIndex < loadingLines.length){
+        $loadingText.textContent = loadingLines[lineIndex];
+      }
+    }, 1000);
+
+    resultTimer = setTimeout(function(){
+      if(loadingTimer){ clearInterval(loadingTimer); loadingTimer = null; }
+      showResult();
+    }, 3000);
+  }
+
+  function showResult(){
+    // 取最多者；平局按 A > B > C > D 优先级
+    var winner = "A";
+    letters.forEach(function(l){
+      if(counts[l] > counts[winner]) winner = l;
+    });
+
+    var r = results[winner];
+    document.getElementById("resultTitle").textContent = r.title;
+    var body = document.getElementById("resultBody");
+    body.innerHTML = "";
+    r.paragraphs.forEach(function(p){
+      var el = document.createElement("p");
+      el.textContent = p;
+      body.appendChild(el);
+    });
+    var one = document.createElement("div");
+    one.className = "one-liner";
+    one.textContent = r.oneLiner;
+    body.appendChild(one);
+
+    $progressBar.style.width = "100%";
+    show($result);
+  }
+
+  function clearTimers(){
+    if(loadingTimer){ clearInterval(loadingTimer); loadingTimer = null; }
+    if(resultTimer){ clearTimeout(resultTimer); resultTimer = null; }
+  }
+
+  document.getElementById("startBtn").addEventListener("click", function(){
+    clearTimers();
+    $progressRow.style.display = "flex";
+    current = 0;
+    renderQuestion();
+    show($question);
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    clearTimers();
+    current = 0;
+    counts = { A:0, B:0, C:0, D:0 };
+    $progressRow.style.display = "flex";
+    renderQuestion();
+    show($question);
+  });
+</script>
+</body>
+</html>
